@@ -68,6 +68,26 @@ y = αZZ
 y = α1
 --   ^ ! constant.numeric.macaulay2
 
+f = x → x
+--    ^ keyword.operator.functionArrow.macaulay2
+o = {a ⇒ 1}
+--     ^ keyword.operator.optionArrow.macaulay2
+x ← 2
+--^ keyword.operator.assignment.macaulay2
+M = A ⊗ B ⊕ C
+--    ^ keyword.operator.macaulay2
+--        ^ keyword.operator.macaulay2
+if a ≤ b ∧ c ≠ d then e
+--   ^ keyword.operator.macaulay2
+--       ^ keyword.control.macaulay2
+--           ^ keyword.operator.macaulay2
+R = ℚ[x]
+--  ^ entity.name.type.macaulay2
+s = ∑ L
+--  ^ support.function.macaulay2
+t = ∞
+--  ^ constant.language.macaulay2
+
 -- A double dash inside a string is not a comment.
 s = "a -- b"
 --   ^^^^^^ string.quoted.double.macaulay2 ! comment.line.double-dash.macaulay2

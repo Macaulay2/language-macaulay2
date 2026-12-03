@@ -67,6 +67,11 @@ isAssignment = s -> (
     getParsing getGlobalSymbol s == assignmentSignature
     and (match("=$", s) or s == "<-"))
 
+aliases = applyValues(
+    hashTable select(pairs Core.Dictionary,
+	(k, v) -> not match("\\$", k) and k != toString v),
+    toString)
+
 -------------------------------------------------------------------------------
 -- SimpleDoc keywords.
 --
@@ -92,6 +97,7 @@ tokens = hashTable {
     "operators" => hashTable {
 	"assignment" => select(operators, isAssignment),
 	"other"      => select(operators, s -> not isAssignment s)},
+    "aliases" => aliases,
     "simpledoc" => hashTable {
 	"node"         => simpleDocTable "NodeFunctions",
 	"synopsis"     => simpleDocTable "SynopsisFunctions",
