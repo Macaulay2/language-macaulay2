@@ -35,6 +35,17 @@
           "match": "(?<![A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}\\x{2C00}-\\x{10FFFF}])(SPACE|TEST|and|break|breakpoint|catch|continue|do|elapsedTime|elapsedTiming|else|except|finish|for|from|global|if|in|list|local|new|not|of|or|profile|return|shield|step|symbol|then|threadLocal|threadVariable|throw|time|timing|to|trap|try|when|while|xor|∧|∨)(?![A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}\\x{2C00}-\\x{10FFFF}])"
         },
         {
+          "match": "(<\\|)|(\\|>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.section.brackets.begin.macaulay2"
+            },
+            "2": {
+              "name": "punctuation.section.brackets.end.macaulay2"
+            }
+          }
+        },
+        {
           "comment": "Kept ahead of the generated tables so the two arrows keep their long-standing distinct scopes.",
           "name": "keyword.operator.functionArrow.macaulay2",
           "match": "->|→"
