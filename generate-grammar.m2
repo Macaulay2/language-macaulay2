@@ -17,15 +17,13 @@ needsPackage "Style"
 needsPackage "JSON"
 
 importFrom(Core, "getParsing")
+importFrom(Style, {"generateSymbols", "cachedSymbols"})
 
 -------------------------------------------------------------------------------
--- Symbols.  Style bins these for us; generating the Atom grammar is what
--- populates its cache.
+-- Symbols.  Style bins these for us into its cache.
 -------------------------------------------------------------------------------
 
-generateGrammar("grammars/macaulay2.cson", demark_"|")
-
-cachedSymbols = value (Style#"private dictionary")#"cachedSymbols"
+generateSymbols()
 if #cachedSymbols == 0 then error "Style did not populate cachedSymbols"
 
 -------------------------------------------------------------------------------
