@@ -14,6 +14,20 @@ jobs:
           # The tests are TypeScript run directly by Node, which strips the
           # types itself from 22.18 on.
           node-version: 24
+      - name: Install dependencies
+        run: npm clean-install
+      - name: Check formatting
+        run: npx prettier --check .
+      - name: Test
+        run: npm run test
+
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
       - name: Install Macaulay2
         # The generated grammars can only be checked against a real
         # interpreter.
@@ -22,11 +36,8 @@ jobs:
           sudo apt-get install -y macaulay2
           M2 --version
       - name: Install dependencies
+        # scripts/generate-syntax.js formats its output with prettier.
         run: npm clean-install
-      - name: Check formatting
-        run: npx prettier --check .
-      - name: Test
-        run: npm run test
       - name: Check generated files are up to date
         # Regenerating from the installed Macaulay2 must be a no-op.  A diff
         # here means either the templates were changed without running
