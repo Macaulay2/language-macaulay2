@@ -34,7 +34,7 @@
       "patterns": [
         {
           "name": "keyword.control.macaulay2",
-          "match": "\\b(@M2KEYWORDS@)\\b"
+          "match": "(?<![@M2NAMECHAR@])(@M2KEYWORDS@)(?![@M2NAMECHAR@])"
         },
         {
           "comment": "Kept ahead of the generated tables so the two arrows keep their long-standing distinct scopes.",
@@ -78,7 +78,7 @@
         {
           "comment": "doc /// ... /// is the SimpleDoc docstring language.",
           "name": "meta.documentation.simpledoc.macaulay2",
-          "begin": "\\b(doc|multidoc|document)[ \\t]*(///)",
+          "begin": "(?<![@M2NAMECHAR@])(doc|multidoc|document)[ \\t]*(///)",
           "beginCaptures": {
             "1": {
               "name": "support.function.macaulay2"
@@ -105,7 +105,7 @@
         {
           "comment": "TEST /// ... /// holds ordinary Macaulay2 code, so highlight it as such.",
           "name": "meta.test.macaulay2",
-          "begin": "\\b(TEST)[ \\t]*(///)",
+          "begin": "(?<![@M2NAMECHAR@])(TEST)[ \\t]*(///)",
           "beginCaptures": {
             "1": {
               "name": "keyword.control.macaulay2"
@@ -161,20 +161,20 @@
       "patterns": [
         {
           "name": "constant.numeric.integer.macaulay2",
-          "match": "(?<![A-Za-z0-9'$])0[xX][0-9a-fA-F]+"
+          "match": "(?<![@M2NAMECHAR@])0[xX][0-9a-fA-F]+"
         },
         {
           "name": "constant.numeric.integer.macaulay2",
-          "match": "(?<![A-Za-z0-9'$])0[oO][0-7]+"
+          "match": "(?<![@M2NAMECHAR@])0[oO][0-7]+"
         },
         {
           "name": "constant.numeric.integer.macaulay2",
-          "match": "(?<![A-Za-z0-9'$])0[bB][01]+"
+          "match": "(?<![@M2NAMECHAR@])0[bB][01]+"
         },
         {
           "comment": "The (?!\\.) is load-bearing: without it 1..5 lexes as the float 1. followed by .5, swallowing the range operator, because the scanner takes the leftmost match.",
           "name": "constant.numeric.macaulay2",
-          "match": "(?<![A-Za-z0-9'$])(?:[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
+          "match": "(?<![@M2NAMECHAR@])(?:[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
         }
       ]
     },
@@ -196,15 +196,15 @@
       "patterns": [
         {
           "name": "entity.name.type.macaulay2",
-          "match": "\\b(@M2DATATYPES@)\\b"
+          "match": "(?<![@M2NAMECHAR@])(@M2DATATYPES@)(?![@M2NAMECHAR@])"
         },
         {
           "name": "support.function.macaulay2",
-          "match": "\\b(@M2FUNCTIONS@)\\b"
+          "match": "(?<![@M2NAMECHAR@])(@M2FUNCTIONS@)(?![@M2NAMECHAR@])"
         },
         {
           "name": "constant.language.macaulay2",
-          "match": "\\b(@M2CONSTANTS@)\\b"
+          "match": "(?<![@M2NAMECHAR@])(@M2CONSTANTS@)(?![@M2NAMECHAR@])"
         }
       ]
     }

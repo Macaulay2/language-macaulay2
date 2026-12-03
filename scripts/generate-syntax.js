@@ -143,6 +143,10 @@ function buildSubstitutions(tokens) {
 
   const substitutions = {
     "@M2VERSION@": tokens.version,
+    "@M2NAMECHAR@":
+      "A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}" +
+      "\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}" +
+      "\\x{2C00}-\\x{10FFFF}",
     "@M2KEYWORDS@": tokens.symbols.keywords.join("|"),
     "@M2DATATYPES@": tokens.symbols.types.join("|"),
     "@M2FUNCTIONS@": tokens.symbols.functions.join("|"),

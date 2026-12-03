@@ -51,6 +51,23 @@ m = matrix {{1}}
 R = QQ
 --  ^^ entity.name.type.macaulay2
 
+x = 1_ZZ
+--    ^^ entity.name.type.macaulay2
+y = x_ideal
+--    ^^^^^ support.function.macaulay2
+y = x∈ZZ
+--    ^^ entity.name.type.macaulay2
+y = ideal'
+--  ^^^^^^ ! support.function.macaulay2
+y = x'if
+--    ^^ ! keyword.control.macaulay2
+y = x$if
+--    ^^ ! keyword.control.macaulay2
+y = αZZ
+--   ^^ ! entity.name.type.macaulay2
+y = α1
+--   ^ ! constant.numeric.macaulay2
+
 -- A double dash inside a string is not a comment.
 s = "a -- b"
 --   ^^^^^^ string.quoted.double.macaulay2 ! comment.line.double-dash.macaulay2
