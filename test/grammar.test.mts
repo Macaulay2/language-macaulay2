@@ -10,6 +10,7 @@
 import * as assert from "assert";
 import * as fs from "fs";
 import * as path from "path";
+import { suite, test } from "node:test";
 
 import {
   render,
