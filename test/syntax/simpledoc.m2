@@ -1,0 +1,41 @@
+-- SYNTAX TEST v1 "source.m2" "SimpleDoc tokenization"
+
+-- An unmatched @ runs to the end of the section rather than stopping at the
+-- line, which looks wrong until you try it: SimpleDoc itself rejects an
+-- unbalanced @, so there is no valid document that renders badly because of
+-- it.  Checked against the interpreter, which errors out of SimpleDoc.m2
+-- rather than treating the text as prose.
+
+-- SimpleDoc deletes lines matching ^[[:space:]]*-- and only those, so a
+-- trailing "-- ..." in prose is literal text.
+
+doc ///
+  Key
+--^^^ keyword.other.simpledoc.macaulay2
+    myFunction
+  Inputs
+--^^^^^^ keyword.other.simpledoc.macaulay2
+    n:ZZ -- number of rows
+--  ^ variable.parameter.simpledoc.macaulay2
+--    ^^ entity.name.type.macaulay2
+--       ^^^^^^^^^^^^^^^^^ comment.line.double-dash.macaulay2
+  Description
+--^^^^^^^^^^^ keyword.other.simpledoc.macaulay2
+    Text
+--  ^^^^ keyword.other.simpledoc.macaulay2
+      Use @TO "matrix"@ -- this dash is prose.
+--         ^^ entity.name.type.macaulay2
+--                      ^^^^^^^^^^^^^^^^^^^^^^ meta.documentation.simpledoc.macaulay2 ! comment.line.double-dash.macaulay2
+      -- but this whole line is a comment
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-dash.macaulay2
+    Example
+      R = QQ[x]
+--        ^^ entity.name.type.macaulay2
+    Pre
+--  ^^^ keyword.other.simpledoc.macaulay2
+      raw @not code@ here
+--    ^^^^^^^^^^^^^^^^^^^ meta.documentation.simpledoc.macaulay2 ! meta.embedded.line.macaulay2
+  Subnodes
+    * someNode
+--  ^ punctuation.definition.list.simpledoc.macaulay2
+///
