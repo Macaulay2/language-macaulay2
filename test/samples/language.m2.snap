@@ -213,7 +213,8 @@
 #    ^^^^^^ source.m2 support.function.macaulay2
 #          ^^^^^^^^^^^^^^^^^^ source.m2
 #                            ^^ source.m2 keyword.operator.macaulay2
-#                              ^^^ source.m2
+#                              ^ source.m2
+#                               ^^ source.m2 constant.language.macaulay2
 #                                 ^ source.m2 keyword.operator.macaulay2
 #                                  ^^ source.m2
 #                                    ^ source.m2 keyword.operator.macaulay2
