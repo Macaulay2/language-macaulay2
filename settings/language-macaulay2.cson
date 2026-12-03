@@ -1,0 +1,3 @@
+'.source.m2, .text.macaulay2.simpledoc':
+  'editor':
+    'commentStart': '-- '
