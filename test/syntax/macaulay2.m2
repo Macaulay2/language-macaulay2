@@ -1,0 +1,152 @@
+-- SYNTAX TEST v1 "source.m2" "Macaulay2 tokenization"
+
+-- Numbers are highlighted.
+n = 0x1f
+--  ^^^^ constant.numeric.integer.macaulay2
+n = 0b1011
+--  ^^^^^^ constant.numeric.integer.macaulay2
+n = 1.5e3
+--  ^^^^^ constant.numeric.macaulay2
+
+-- A range is not swallowed by the float pattern.  Without the (?!\.) guard,
+-- "1..5" lexes as the float "1." then ".5".
+for i in 1..5 do print i
+--       ^ constant.numeric.macaulay2
+--        ^^ keyword.operator.macaulay2
+--          ^ constant.numeric.macaulay2
+
+-- Operators are scoped, longest match first.  "==" must not be split into two
+-- assignment "=" tokens by the assignment pattern, which is tried first.
+if a == b then c
+--   ^^ keyword.operator.macaulay2 ! keyword.operator.assignment.macaulay2
+n := 1
+--^^ keyword.operator.assignment.macaulay2
+R = QQ
+--^ keyword.operator.assignment.macaulay2
+m = a // b
+--    ^^ keyword.operator.macaulay2 ! comment.line.double-dash.macaulay2
+
+-- Only real assignments get the assignment scope.  getParsing reports
+-- {14, 13, -1} for "->", "=>" and ">>" as well as for the assignments, so
+-- classifying on the signature alone painted the option-handling idiom below
+-- as an assignment.
+f = opts >> o -> o.Verbose
+--       ^^ keyword.operator.macaulay2 ! keyword.operator.assignment.macaulay2
+x >>= 2
+--^^^ keyword.operator.assignment.macaulay2
+x <- 2
+--^^ keyword.operator.assignment.macaulay2
+-- These two keep dedicated scopes from patterns ahead of the generated tables,
+-- so moving them out of the assignment group changes nothing.
+f = x -> x
+--    ^^ keyword.operator.functionArrow.macaulay2
+o = new HashTable from {a => 1}
+--                        ^^ keyword.operator.optionArrow.macaulay2
+
+-- Control keywords are distinguished from functions and types.
+if x then y
+-- <-- keyword.control.macaulay2
+m = matrix {{1}}
+--  ^^^^^^ support.function.macaulay2
+R = QQ
+--  ^^ entity.name.type.macaulay2
+
+-- A double dash inside a string is not a comment.
+s = "a -- b"
+--   ^^^^^^ string.quoted.double.macaulay2 ! comment.line.double-dash.macaulay2
+
+-- A bare /// string gets no inner Macaulay2 scopes.
+s = /// matrix -- text ///
+--     ^^^^^^^^^^^^^^^^ string.quoted.other.tripleslash.macaulay2 ! support.function.macaulay2 comment.line.double-dash.macaulay2
+
+-- //// is an escape, not a terminator: an even slash run represents literal
+-- content and must not end the string.  The string really does end at the
+-- third ///, so what follows is code.
+s = /// a //// b /// + 1
+--        ^^^^ constant.character.escape.macaulay2
+--             ^ string.quoted.other.tripleslash.macaulay2
+--                   ^ keyword.operator.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+
+-- Empty and slash-suffixed strings leave subsequent code outside the string.
+s = //////; matrix {}
+--          ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///foo///; matrix {}
+--             ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///foo/////; matrix {}
+--               ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///foo///////; matrix {}
+--                 ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///foo/////////; matrix {}
+--                   ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+doc //////; matrix {}
+--          ^^^^^^ support.function.macaulay2 ! meta.documentation.simpledoc.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.documentation.simpledoc.macaulay2
+doc ///foo///; matrix {}
+--             ^^^^^^ support.function.macaulay2 ! meta.documentation.simpledoc.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.documentation.simpledoc.macaulay2
+doc ///foo/////; matrix {}
+--               ^^^^^^ support.function.macaulay2 ! meta.documentation.simpledoc.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.documentation.simpledoc.macaulay2
+doc ///foo///////; matrix {}
+--                 ^^^^^^ support.function.macaulay2 ! meta.documentation.simpledoc.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.documentation.simpledoc.macaulay2
+doc ///foo/////////; matrix {}
+--                   ^^^^^^ support.function.macaulay2 ! meta.documentation.simpledoc.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.documentation.simpledoc.macaulay2
+TEST //////; matrix {}
+--           ^^^^^^ support.function.macaulay2 ! meta.test.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.test.macaulay2
+TEST ///foo///; matrix {}
+--              ^^^^^^ support.function.macaulay2 ! meta.test.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.test.macaulay2
+TEST ///foo/////; matrix {}
+--                ^^^^^^ support.function.macaulay2 ! meta.test.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.test.macaulay2
+TEST ///foo///////; matrix {}
+--                  ^^^^^^ support.function.macaulay2 ! meta.test.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.test.macaulay2
+TEST ///foo/////////; matrix {}
+--                    ^^^^^^ support.function.macaulay2 ! meta.test.macaulay2
+ZZ
+-- <-- entity.name.type.macaulay2 ! meta.test.macaulay2
+
+-- Even slash runs remain inside a raw string.
+s = ///a //// b ///; matrix {}
+--       ^^^^ constant.character.escape.macaulay2
+--            ^ string.quoted.other.tripleslash.macaulay2
+--                   ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///a ////// b ///; matrix {}
+--       ^^^^^^ constant.character.escape.macaulay2
+--              ^ string.quoted.other.tripleslash.macaulay2
+--                     ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///a //////// b ///; matrix {}
+--       ^^^^^^^^ constant.character.escape.macaulay2
+--                ^ string.quoted.other.tripleslash.macaulay2
+--                       ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+s = ///a ////////// b ///; matrix {}
+--       ^^^^^^^^^^ constant.character.escape.macaulay2
+--                  ^ string.quoted.other.tripleslash.macaulay2
+--                         ^^^^^^ support.function.macaulay2 ! string.quoted.other.tripleslash.macaulay2
+
+-- TEST /// holds real Macaulay2 code.
+TEST /// assert(1 == 1) ///
+--       ^^^^^^ support.function.macaulay2

@@ -27,7 +27,9 @@ symbols, operators, and SimpleDoc keywords it knows about to `m2-tokens.json`,
 and `scripts/generate-syntax.js` expands the templates from that file.
 
 Run the tests with `npm test`. They need Node.js 22.18 or later. They
-include snapshots of how the samples in `test/samples/` are highlighted. If
+include scope assertions in `test/syntax/`, written in
+[textmate-grammar-test](https://github.com/serkonda7/textmate-grammar-test)'s
+format, and snapshots of how the samples in `test/samples/` are highlighted. If
 a change to the grammars is meant to change those, update the snapshots with
 `npm run test:snapshots -- --updateSnapshot` and review the diff.
 

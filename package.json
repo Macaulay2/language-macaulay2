@@ -3,8 +3,9 @@
   "version": "0.1.4",
   "description": "Syntax highlighting for the Macaulay2 language",
   "scripts": {
-    "test": "mocha --ui tdd test/*.test.ts && npm run test:snapshots",
-    "test:snapshots": "textmate-grammar-snap -g syntaxes/macaulay2.tmLanguage.json -g syntaxes/simpledoc.tmLanguage.json -s source.m2 \"test/samples/*.m2\"",
+    "test": "mocha --ui tdd test/*.test.ts && npm run test:syntax && npm run test:snapshots",
+    "test:syntax": "textmate-grammar-test -g \"syntaxes/*.tmLanguage.json\" \"test/syntax/*.m2\"",
+    "test:snapshots": "textmate-grammar-snap -g \"syntaxes/*.tmLanguage.json\" -s source.m2 \"test/samples/*.m2\"",
     "update": "M2 --script generate-grammar.m2 && node scripts/generate-syntax.js"
   },
   "keywords": [
@@ -20,8 +21,6 @@
   "devDependencies": {
     "mocha": "^12.0.3",
     "prettier": "^3.5.3",
-    "textmate-grammar-test": "^0.7.1",
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.4.0"
+    "textmate-grammar-test": "^0.7.1"
   }
 }
