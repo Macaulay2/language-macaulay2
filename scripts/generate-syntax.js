@@ -241,9 +241,7 @@ async function render(tokens) {
 }
 
 function readTokens() {
-  return JSON.parse(
-    fs.readFileSync(path.join(root, "m2-tokens.json"), "utf8"),
-  );
+  return JSON.parse(fs.readFileSync(path.join(root, "m2-tokens.json"), "utf8"));
 }
 
 //
@@ -263,7 +261,10 @@ async function main() {
   for (const outfile of generatedElsewhere) {
     const file = path.join(root, outfile);
     console.error(`formatting ${outfile}`);
-    fs.writeFileSync(file, await format(outfile, fs.readFileSync(file, "utf8")));
+    fs.writeFileSync(
+      file,
+      await format(outfile, fs.readFileSync(file, "utf8")),
+    );
   }
 }
 
