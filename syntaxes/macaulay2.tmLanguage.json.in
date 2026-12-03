@@ -39,11 +39,11 @@
         {
           "comment": "Kept ahead of the generated tables so the two arrows keep their long-standing distinct scopes.",
           "name": "keyword.operator.functionArrow.macaulay2",
-          "match": "->"
+          "match": "@M2FUNCTIONARROW@"
         },
         {
           "name": "keyword.operator.optionArrow.macaulay2",
-          "match": "=>"
+          "match": "@M2OPTIONARROW@"
         },
         {
           "comment": "Assignment operators, from getParsing. Sorted longest first: alternation is leftmost-first, not longest-match, so a shorter branch would shadow a longer one.",

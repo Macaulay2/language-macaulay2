@@ -137,9 +137,29 @@ function guardedAlternation(literals, otherGroup) {
     .join("|");
 }
 
+function withAliases(names, aliases) {
+  const targets = new Set(names);
+  const added = Object.keys(aliases).filter((alias) =>
+    targets.has(aliases[alias]),
+  );
+  return [...new Set([...names, ...added])];
+}
+
+function binsWithAliases(bins, aliases) {
+  return Object.fromEntries(
+    Object.entries(bins).map(([bin, names]) => [
+      bin,
+      withAliases(names, aliases),
+    ]),
+  );
+}
+
 /** Build the replacement table for the templates. */
 function buildSubstitutions(tokens) {
   checkSimpleDocCoverage(tokens.simpledoc);
+
+  const symbols = binsWithAliases(tokens.symbols, tokens.aliases);
+  const operators = binsWithAliases(tokens.operators, tokens.aliases);
 
   const substitutions = {
     "@M2VERSION@": tokens.version,
@@ -147,15 +167,14 @@ function buildSubstitutions(tokens) {
       "A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}" +
       "\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}" +
       "\\x{2C00}-\\x{10FFFF}",
-    "@M2KEYWORDS@": tokens.symbols.keywords.join("|"),
-    "@M2DATATYPES@": tokens.symbols.types.join("|"),
-    "@M2FUNCTIONS@": tokens.symbols.functions.join("|"),
-    "@M2CONSTANTS@": tokens.symbols.constants.join("|"),
-    "@M2ASSIGNOPS@": guardedAlternation(
-      tokens.operators.assignment,
-      tokens.operators.other,
-    ),
-    "@M2OPERATORS@": alternation(tokens.operators.other),
+    "@M2KEYWORDS@": symbols.keywords.join("|"),
+    "@M2DATATYPES@": symbols.types.join("|"),
+    "@M2FUNCTIONS@": symbols.functions.join("|"),
+    "@M2CONSTANTS@": symbols.constants.join("|"),
+    "@M2FUNCTIONARROW@": alternation(withAliases(["->"], tokens.aliases)),
+    "@M2OPTIONARROW@": alternation(withAliases(["=>"], tokens.aliases)),
+    "@M2ASSIGNOPS@": guardedAlternation(operators.assignment, operators.other),
+    "@M2OPERATORS@": alternation(operators.other),
   };
 
   // SimpleDoc section keywords are matched as whole lines, so they need no
