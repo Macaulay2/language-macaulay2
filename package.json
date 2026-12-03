@@ -19,6 +19,9 @@
   ],
   "repository": "https://github.com/Macaulay2/language-macaulay2",
   "license": "MIT",
+  "engines": {
+    "atom": ">=1.0.0 <2.0.0"
+  },
   "devDependencies": {
     "prettier": "^3.5.3",
     "textmate-grammar-test": "^0.7.1"
