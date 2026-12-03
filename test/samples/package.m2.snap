@@ -9,7 +9,7 @@
 #^ source.m2
 >newPackage("Example",
 #^^^^^^^^^^ source.m2 support.function.macaulay2
-#          ^ source.m2
+#          ^ source.m2 punctuation.section.parens.begin.macaulay2
 #           ^ source.m2 string.quoted.double.macaulay2
 #            ^^^^^^^ source.m2 string.quoted.double.macaulay2
 #                   ^ source.m2 string.quoted.double.macaulay2
@@ -49,7 +49,9 @@
 #    ^^^^^^^ source.m2 constant.language.macaulay2
 #           ^ source.m2
 #            ^^ source.m2 keyword.operator.optionArrow.macaulay2
-#              ^^^ source.m2
+#              ^ source.m2
+#               ^ source.m2 punctuation.section.braces.begin.macaulay2
+#                ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                 ^^^^ source.m2 constant.language.macaulay2
 #                     ^ source.m2
 #                      ^^ source.m2 keyword.operator.optionArrow.macaulay2
@@ -65,17 +67,21 @@
 #                                              ^ source.m2 string.quoted.double.macaulay2
 #                                               ^^^^^^^^^^^^^^^^ source.m2 string.quoted.double.macaulay2
 #                                                               ^ source.m2 string.quoted.double.macaulay2
-#                                                                ^^^^ source.m2
+#                                                                ^ source.m2 punctuation.section.braces.end.macaulay2
+#                                                                 ^ source.m2 punctuation.section.braces.end.macaulay2
+#                                                                  ^^ source.m2
 >    PackageExports => {"Elimination"},
 #^^^^ source.m2
 #    ^^^^^^^^^^^^^^ source.m2 constant.language.macaulay2
 #                  ^ source.m2
 #                   ^^ source.m2 keyword.operator.optionArrow.macaulay2
-#                     ^^ source.m2
+#                     ^ source.m2
+#                      ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                       ^ source.m2 string.quoted.double.macaulay2
 #                        ^^^^^^^^^^^ source.m2 string.quoted.double.macaulay2
 #                                   ^ source.m2 string.quoted.double.macaulay2
-#                                    ^^^ source.m2
+#                                    ^ source.m2 punctuation.section.braces.end.macaulay2
+#                                     ^^ source.m2
 >    DebuggingMode => false)
 #^^^^ source.m2
 #    ^^^^^^^^^^^^^ source.m2 constant.language.macaulay2
@@ -83,12 +89,13 @@
 #                  ^^ source.m2 keyword.operator.optionArrow.macaulay2
 #                    ^ source.m2
 #                     ^^^^^ source.m2 constant.language.macaulay2
-#                          ^^ source.m2
+#                          ^ source.m2 punctuation.section.parens.end.macaulay2
 >
 #^ source.m2
 >export {"double", "Scale"}
 #^^^^^^ source.m2 support.function.macaulay2
-#      ^^ source.m2
+#      ^ source.m2
+#       ^ source.m2 punctuation.section.braces.begin.macaulay2
 #        ^ source.m2 string.quoted.double.macaulay2
 #         ^^^^^^ source.m2 string.quoted.double.macaulay2
 #               ^ source.m2 string.quoted.double.macaulay2
@@ -96,7 +103,7 @@
 #                  ^ source.m2 string.quoted.double.macaulay2
 #                   ^^^^^ source.m2 string.quoted.double.macaulay2
 #                        ^ source.m2 string.quoted.double.macaulay2
-#                         ^^ source.m2
+#                         ^ source.m2 punctuation.section.braces.end.macaulay2
 >
 #^ source.m2
 >double = method(Options => {Scale => 2})
@@ -104,15 +111,18 @@
 #       ^ source.m2 keyword.operator.assignment.macaulay2
 #        ^ source.m2
 #         ^^^^^^ source.m2 support.function.macaulay2
-#               ^ source.m2
+#               ^ source.m2 punctuation.section.parens.begin.macaulay2
 #                ^^^^^^^ source.m2 constant.language.macaulay2
 #                       ^ source.m2
 #                        ^^ source.m2 keyword.operator.optionArrow.macaulay2
-#                          ^^^^^^^^ source.m2
+#                          ^ source.m2
+#                           ^ source.m2 punctuation.section.braces.begin.macaulay2
+#                            ^^^^^^ source.m2
 #                                  ^^ source.m2 keyword.operator.optionArrow.macaulay2
 #                                    ^ source.m2
 #                                     ^ source.m2 constant.numeric.macaulay2
-#                                      ^^^ source.m2
+#                                      ^ source.m2 punctuation.section.braces.end.macaulay2
+#                                       ^ source.m2 punctuation.section.parens.end.macaulay2
 >double ZZ := opts -> n -> opts.Scale * n
 #^^^^^^^ source.m2
 #       ^^ source.m2 entity.name.type.macaulay2
@@ -131,7 +141,8 @@
 #^ source.m2
 >beginDocumentation()
 #^^^^^^^^^^^^^^^^^^ source.m2 support.function.macaulay2
-#                  ^^^ source.m2
+#                  ^ source.m2 punctuation.section.parens.begin.macaulay2
+#                   ^ source.m2 punctuation.section.parens.end.macaulay2
 >
 #^ source.m2
 >doc ///
@@ -220,11 +231,16 @@
 >    double
 #^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 >    (double, ZZ)
-#^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#    ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.begin.macaulay2
+#     ^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 #             ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 entity.name.type.macaulay2
-#               ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#               ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.end.macaulay2
 >    [double, Scale]
-#^^^^^^^^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#    ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.brackets.begin.macaulay2
+#     ^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#                  ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.brackets.end.macaulay2
 >  Headline
 #^^ source.m2 meta.documentation.simpledoc.macaulay2
 #  ^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 keyword.other.simpledoc.macaulay2
@@ -293,13 +309,14 @@
 #^^^^ source.m2 meta.documentation.simpledoc.macaulay2
 #    ^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 keyword.other.simpledoc.macaulay2
 >      double(3, Scale => 3)
-#^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#            ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.begin.macaulay2
 #             ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 constant.numeric.macaulay2
 #              ^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 #                      ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 keyword.operator.optionArrow.macaulay2
 #                        ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 #                         ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 constant.numeric.macaulay2
-#                          ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#                          ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.end.macaulay2
 >    Pre
 #^^^^ source.m2 meta.documentation.simpledoc.macaulay2
 #    ^^^ source.m2 meta.documentation.simpledoc.macaulay2 keyword.other.simpledoc.macaulay2
@@ -323,7 +340,8 @@
 #^^ source.m2 meta.documentation.simpledoc.macaulay2
 #  ^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 keyword.other.simpledoc.macaulay2
 >    (symbol *, ZZ, ZZ)
-#^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#    ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.begin.macaulay2
 #     ^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 keyword.control.macaulay2
 #           ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 #            ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 keyword.operator.macaulay2
@@ -331,7 +349,7 @@
 #               ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 entity.name.type.macaulay2
 #                 ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
 #                   ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 entity.name.type.macaulay2
-#                     ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2
+#                     ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.block.macaulay2 punctuation.section.parens.end.macaulay2
 >///
 #^^^ source.m2 meta.documentation.simpledoc.macaulay2 punctuation.definition.documentation.end.macaulay2
 >
@@ -343,27 +361,31 @@
 >  assert(double 2 == 4)
 #^^ source.m2 meta.test.macaulay2
 #  ^^^^^^ source.m2 meta.test.macaulay2 support.function.macaulay2
-#        ^^^^^^^^ source.m2 meta.test.macaulay2
+#        ^ source.m2 meta.test.macaulay2 punctuation.section.parens.begin.macaulay2
+#         ^^^^^^^ source.m2 meta.test.macaulay2
 #                ^ source.m2 meta.test.macaulay2 constant.numeric.macaulay2
 #                 ^ source.m2 meta.test.macaulay2
 #                  ^^ source.m2 meta.test.macaulay2 keyword.operator.macaulay2
 #                    ^ source.m2 meta.test.macaulay2
 #                     ^ source.m2 meta.test.macaulay2 constant.numeric.macaulay2
-#                      ^^ source.m2 meta.test.macaulay2
+#                      ^ source.m2 meta.test.macaulay2 punctuation.section.parens.end.macaulay2
 >  assert(double(2, Scale => 3) === 6)
 #^^ source.m2 meta.test.macaulay2
 #  ^^^^^^ source.m2 meta.test.macaulay2 support.function.macaulay2
-#        ^^^^^^^^ source.m2 meta.test.macaulay2
+#        ^ source.m2 meta.test.macaulay2 punctuation.section.parens.begin.macaulay2
+#         ^^^^^^ source.m2 meta.test.macaulay2
+#               ^ source.m2 meta.test.macaulay2 punctuation.section.parens.begin.macaulay2
 #                ^ source.m2 meta.test.macaulay2 constant.numeric.macaulay2
 #                 ^^^^^^^^ source.m2 meta.test.macaulay2
 #                         ^^ source.m2 meta.test.macaulay2 keyword.operator.optionArrow.macaulay2
 #                           ^ source.m2 meta.test.macaulay2
 #                            ^ source.m2 meta.test.macaulay2 constant.numeric.macaulay2
-#                             ^^ source.m2 meta.test.macaulay2
+#                             ^ source.m2 meta.test.macaulay2 punctuation.section.parens.end.macaulay2
+#                              ^ source.m2 meta.test.macaulay2
 #                               ^^^ source.m2 meta.test.macaulay2 keyword.operator.macaulay2
 #                                  ^ source.m2 meta.test.macaulay2
 #                                   ^ source.m2 meta.test.macaulay2 constant.numeric.macaulay2
-#                                    ^^ source.m2 meta.test.macaulay2
+#                                    ^ source.m2 meta.test.macaulay2 punctuation.section.parens.end.macaulay2
 >///
 #^^^ source.m2 meta.test.macaulay2 punctuation.definition.string.end.macaulay2
 >

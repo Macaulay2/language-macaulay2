@@ -61,19 +61,20 @@
 #  ^ source.m2 keyword.operator.assignment.macaulay2
 #   ^ source.m2
 #    ^^^^^^ source.m2 support.function.macaulay2
-#          ^ source.m2
+#          ^ source.m2 punctuation.section.parens.begin.macaulay2
 #           ^ source.m2 constant.numeric.macaulay2
 #            ^^ source.m2 keyword.operator.macaulay2
 #              ^ source.m2 constant.numeric.macaulay2
-#               ^^ source.m2
+#               ^ source.m2 punctuation.section.parens.end.macaulay2
+#                ^ source.m2
 #                 ^ source.m2 keyword.operator.macaulay2
 #                  ^ source.m2
 #                   ^^^^^^ source.m2 support.function.macaulay2
-#                         ^ source.m2
+#                         ^ source.m2 punctuation.section.parens.begin.macaulay2
 #                          ^ source.m2 constant.numeric.macaulay2
 #                           ^^^ source.m2 keyword.operator.macaulay2
 #                              ^ source.m2 constant.numeric.macaulay2
-#                               ^^ source.m2
+#                               ^ source.m2 punctuation.section.parens.end.macaulay2
 >
 #^ source.m2
 >-- Strings
@@ -127,23 +128,27 @@
 #  ^ source.m2 keyword.operator.assignment.macaulay2
 #   ^ source.m2
 #    ^^ source.m2 entity.name.type.macaulay2
-#      ^^^^^^^^^^ source.m2
+#      ^ source.m2 punctuation.section.brackets.begin.macaulay2
+#       ^^^^^^^^^ source.m2
 #                ^^^^^^^ source.m2 constant.language.macaulay2
 #                       ^ source.m2
 #                        ^^ source.m2 keyword.operator.optionArrow.macaulay2
-#                          ^^ source.m2
+#                          ^ source.m2
+#                           ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                            ^ source.m2 constant.numeric.macaulay2
 #                             ^^ source.m2
 #                               ^ source.m2 constant.numeric.macaulay2
 #                                ^^ source.m2
 #                                  ^ source.m2 constant.numeric.macaulay2
-#                                   ^^^ source.m2
+#                                   ^ source.m2 punctuation.section.braces.end.macaulay2
+#                                    ^ source.m2 punctuation.section.brackets.end.macaulay2
 >I := ideal(a^2 - b, b^3 - c^2)
 #^^ source.m2
 #  ^^ source.m2 keyword.operator.assignment.macaulay2
 #    ^ source.m2
 #     ^^^^^ source.m2 support.function.macaulay2
-#          ^^ source.m2
+#          ^ source.m2 punctuation.section.parens.begin.macaulay2
+#           ^ source.m2
 #            ^ source.m2 keyword.operator.macaulay2
 #             ^ source.m2 constant.numeric.macaulay2
 #              ^ source.m2
@@ -156,7 +161,7 @@
 #                         ^^ source.m2
 #                           ^ source.m2 keyword.operator.macaulay2
 #                            ^ source.m2 constant.numeric.macaulay2
-#                             ^^ source.m2
+#                             ^ source.m2 punctuation.section.parens.end.macaulay2
 >x += 1
 #^^ source.m2
 #  ^^ source.m2 keyword.operator.assignment.macaulay2
@@ -170,7 +175,11 @@
 >f = (p, q) -> p * q + p // q - p % q
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
-#   ^^^^^^^^ source.m2
+#   ^ source.m2
+#    ^ source.m2 punctuation.section.parens.begin.macaulay2
+#     ^^^^ source.m2
+#         ^ source.m2 punctuation.section.parens.end.macaulay2
+#          ^ source.m2
 #           ^^ source.m2 keyword.operator.functionArrow.macaulay2
 #             ^^^ source.m2
 #                ^ source.m2 keyword.operator.macaulay2
@@ -195,7 +204,10 @@
 #                   ^^^^^^^ source.m2 constant.language.macaulay2
 >isSubset(I, I) and a != b or not (a == b)
 #^^^^^^^^ source.m2 support.function.macaulay2
-#        ^^^^^^^ source.m2
+#        ^ source.m2 punctuation.section.parens.begin.macaulay2
+#         ^^^^ source.m2
+#             ^ source.m2 punctuation.section.parens.end.macaulay2
+#              ^ source.m2
 #               ^^^ source.m2 keyword.control.macaulay2
 #                  ^^^ source.m2
 #                     ^^ source.m2 keyword.operator.macaulay2
@@ -203,43 +215,62 @@
 #                          ^^ source.m2 keyword.control.macaulay2
 #                            ^ source.m2
 #                             ^^^ source.m2 keyword.control.macaulay2
-#                                ^^^^ source.m2
+#                                ^ source.m2
+#                                 ^ source.m2 punctuation.section.parens.begin.macaulay2
+#                                  ^^ source.m2
 #                                    ^^ source.m2 keyword.operator.macaulay2
-#                                      ^^^^ source.m2
+#                                      ^^ source.m2
+#                                        ^ source.m2 punctuation.section.parens.end.macaulay2
 >M = matrix {{a, b}, {c, a}} ** id_(R^2)
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
 #   ^ source.m2
 #    ^^^^^^ source.m2 support.function.macaulay2
-#          ^^^^^^^^^^^^^^^^^^ source.m2
+#          ^ source.m2
+#           ^ source.m2 punctuation.section.braces.begin.macaulay2
+#            ^ source.m2 punctuation.section.braces.begin.macaulay2
+#             ^^^^ source.m2
+#                 ^ source.m2 punctuation.section.braces.end.macaulay2
+#                  ^^ source.m2
+#                    ^ source.m2 punctuation.section.braces.begin.macaulay2
+#                     ^^^^ source.m2
+#                         ^ source.m2 punctuation.section.braces.end.macaulay2
+#                          ^ source.m2 punctuation.section.braces.end.macaulay2
+#                           ^ source.m2
 #                            ^^ source.m2 keyword.operator.macaulay2
 #                              ^ source.m2
 #                               ^^ source.m2 constant.language.macaulay2
 #                                 ^ source.m2 keyword.operator.macaulay2
-#                                  ^^ source.m2
+#                                  ^ source.m2 punctuation.section.parens.begin.macaulay2
+#                                   ^ source.m2
 #                                    ^ source.m2 keyword.operator.macaulay2
 #                                     ^ source.m2 constant.numeric.macaulay2
-#                                      ^^ source.m2
+#                                      ^ source.m2 punctuation.section.parens.end.macaulay2
 >L = {1, 2, 3} | {4} ? set {5}
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
-#   ^^ source.m2
+#   ^ source.m2
+#    ^ source.m2 punctuation.section.braces.begin.macaulay2
 #     ^ source.m2 constant.numeric.macaulay2
 #      ^^ source.m2
 #        ^ source.m2 constant.numeric.macaulay2
 #         ^^ source.m2
 #           ^ source.m2 constant.numeric.macaulay2
-#            ^^ source.m2
+#            ^ source.m2 punctuation.section.braces.end.macaulay2
+#             ^ source.m2
 #              ^ source.m2 keyword.operator.macaulay2
-#               ^^ source.m2
+#               ^ source.m2
+#                ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                 ^ source.m2 constant.numeric.macaulay2
-#                  ^^ source.m2
+#                  ^ source.m2 punctuation.section.braces.end.macaulay2
+#                   ^ source.m2
 #                    ^ source.m2 keyword.operator.macaulay2
 #                     ^ source.m2
 #                      ^^^ source.m2 support.function.macaulay2
-#                         ^^ source.m2
+#                         ^ source.m2
+#                          ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                           ^ source.m2 constant.numeric.macaulay2
-#                            ^^ source.m2
+#                            ^ source.m2 punctuation.section.braces.end.macaulay2
 >
 #^ source.m2
 >-- Control flow
@@ -270,13 +301,15 @@
 #^^^ source.m2 keyword.control.macaulay2
 #   ^^^ source.m2
 #      ^^ source.m2 keyword.control.macaulay2
-#        ^^ source.m2
+#        ^ source.m2
+#         ^ source.m2 punctuation.section.braces.begin.macaulay2
 #          ^ source.m2 constant.numeric.macaulay2
 #           ^^ source.m2
 #             ^ source.m2 constant.numeric.macaulay2
 #              ^^ source.m2
 #                ^ source.m2 constant.numeric.macaulay2
-#                 ^^ source.m2
+#                 ^ source.m2 punctuation.section.braces.end.macaulay2
+#                  ^ source.m2
 #                   ^^ source.m2 keyword.control.macaulay2
 #                     ^ source.m2
 #                      ^^^^^ source.m2 support.function.macaulay2
@@ -341,7 +374,7 @@
 #                      ^^^^ source.m2 constant.language.macaulay2
 >scan(3, i -> if odd i then continue else break)
 #^^^^ source.m2 support.function.macaulay2
-#    ^ source.m2
+#    ^ source.m2 punctuation.section.parens.begin.macaulay2
 #     ^ source.m2 constant.numeric.macaulay2
 #      ^^^^ source.m2
 #          ^^ source.m2 keyword.operator.functionArrow.macaulay2
@@ -357,7 +390,7 @@
 #                                    ^^^^ source.m2 keyword.control.macaulay2
 #                                        ^ source.m2
 #                                         ^^^^^ source.m2 keyword.control.macaulay2
-#                                              ^^ source.m2
+#                                              ^ source.m2 punctuation.section.parens.end.macaulay2
 >m = new MutableHashTable from {"key" => 1}
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
@@ -367,7 +400,8 @@
 #        ^^^^^^^^^^^^^^^^ source.m2 entity.name.type.macaulay2
 #                        ^ source.m2
 #                         ^^^^ source.m2 keyword.control.macaulay2
-#                             ^^ source.m2
+#                             ^ source.m2
+#                              ^ source.m2 punctuation.section.braces.begin.macaulay2
 #                               ^ source.m2 string.quoted.double.macaulay2
 #                                ^^^ source.m2 string.quoted.double.macaulay2
 #                                   ^ source.m2 string.quoted.double.macaulay2
@@ -375,7 +409,7 @@
 #                                     ^^ source.m2 keyword.operator.optionArrow.macaulay2
 #                                       ^ source.m2
 #                                        ^ source.m2 constant.numeric.macaulay2
-#                                         ^^ source.m2
+#                                         ^ source.m2 punctuation.section.braces.end.macaulay2
 >local w; global unused
 #^^^^^ source.m2 keyword.control.macaulay2
 #     ^^^^ source.m2
@@ -391,7 +425,12 @@
 #  ^ source.m2 keyword.operator.assignment.macaulay2
 #   ^ source.m2
 #    ^^^ source.m2 support.function.macaulay2
-#       ^^^^^^^^^^^^^^^^^^ source.m2
+#       ^ source.m2 punctuation.section.parens.begin.macaulay2
+#        ^^^^^^ source.m2
+#              ^ source.m2 punctuation.section.braces.begin.macaulay2
+#               ^^^^^^^ source.m2
+#                      ^ source.m2 punctuation.section.braces.end.macaulay2
+#                       ^ source.m2 punctuation.section.parens.end.macaulay2
 >k = ZZ/101
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
@@ -402,7 +441,9 @@
 >S = k[x_0..x_3, MonomialOrder => Lex]
 #^^ source.m2
 #  ^ source.m2 keyword.operator.assignment.macaulay2
-#   ^^^^ source.m2
+#   ^^ source.m2
+#     ^ source.m2 punctuation.section.brackets.begin.macaulay2
+#      ^ source.m2
 #       ^ source.m2 keyword.operator.macaulay2
 #        ^ source.m2 constant.numeric.macaulay2
 #         ^^ source.m2 keyword.operator.macaulay2
@@ -415,14 +456,15 @@
 #                              ^^ source.m2 keyword.operator.optionArrow.macaulay2
 #                                ^ source.m2
 #                                 ^^^ source.m2 constant.language.macaulay2
-#                                    ^^ source.m2
+#                                    ^ source.m2 punctuation.section.brackets.end.macaulay2
 >gens gb ideal(x_0 * x_1, x_2^2)
 #^^^^ source.m2 support.function.macaulay2
 #    ^ source.m2
 #     ^^ source.m2 support.function.macaulay2
 #       ^ source.m2
 #        ^^^^^ source.m2 support.function.macaulay2
-#             ^^ source.m2
+#             ^ source.m2 punctuation.section.parens.begin.macaulay2
+#              ^ source.m2
 #               ^ source.m2 keyword.operator.macaulay2
 #                ^ source.m2 constant.numeric.macaulay2
 #                 ^ source.m2
@@ -435,7 +477,7 @@
 #                           ^ source.m2 constant.numeric.macaulay2
 #                            ^ source.m2 keyword.operator.macaulay2
 #                             ^ source.m2 constant.numeric.macaulay2
-#                              ^^ source.m2
+#                              ^ source.m2 punctuation.section.parens.end.macaulay2
 >true and false or null === null
 #^^^^ source.m2 constant.language.macaulay2
 #    ^ source.m2
