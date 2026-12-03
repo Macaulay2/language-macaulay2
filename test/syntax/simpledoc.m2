@@ -36,6 +36,23 @@ doc ///
 --                      ^^^^^^^^^^^^^^^^^^^^^^ meta.documentation.simpledoc.macaulay2 ! comment.line.double-dash.macaulay2
       -- but this whole line is a comment
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.line.double-dash.macaulay2
+      math $x^2$, $$y$$, \(z\), \[w\]
+--         ^^^^^ markup.math.inline.simpledoc.macaulay2
+--                ^^^^^ markup.math.inline.simpledoc.macaulay2
+--                       ^^^^^ markup.math.inline.simpledoc.macaulay2
+--                              ^^^^^ markup.math.inline.simpledoc.macaulay2
+      $a@TO x@b$
+--    ^^ ! markup.math.inline.simpledoc.macaulay2
+--       ^^ entity.name.type.macaulay2
+--            ^^ ! markup.math.inline.simpledoc.macaulay2
+      $a\@b$
+--    ^^^^^^ markup.math.inline.simpledoc.macaulay2
+      {\bf a {b} c} d
+--               ^^ markup.bold.simpledoc.macaulay2
+--                  ^ ! markup.bold.simpledoc.macaulay2
+      \url{a{b}c} d
+--             ^^ markup.underline.link.simpledoc.macaulay2
+--                ^ ! markup.underline.link.simpledoc.macaulay2
     Example
       R = QQ[x]
 --        ^^ entity.name.type.macaulay2
