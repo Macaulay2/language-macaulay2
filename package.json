@@ -3,7 +3,7 @@
   "version": "0.1.4",
   "description": "Syntax highlighting for the Macaulay2 language",
   "scripts": {
-    "update": "M2 --script generate-grammar.m2"
+    "update": "M2 --script generate-grammar.m2 && node scripts/generate-syntax.js"
   },
   "keywords": [
     "language",
@@ -18,5 +18,8 @@
   "engines": {
     "atom": ">=1.0.0 <2.0.0"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
 }
