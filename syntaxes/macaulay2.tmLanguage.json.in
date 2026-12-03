@@ -189,11 +189,6 @@
           "name": "comment.block.macaulay2",
           "begin": "-\\*",
           "end": "\\*-"
-        },
-        {
-          "name": "comment.block.macaulay2.deprecated",
-          "begin": "{\\*",
-          "end": "\\*}"
         }
       ]
     },
