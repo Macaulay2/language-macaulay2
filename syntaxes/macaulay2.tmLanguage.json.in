@@ -211,6 +211,10 @@
     "comments": {
       "patterns": [
         {
+          "name": "comment.line.number-sign.shebang.macaulay2",
+          "match": "\\A#!.*$"
+        },
+        {
           "name": "comment.line.double-dash.macaulay2",
           "begin": "--",
           "end": "$"
