@@ -21,6 +21,19 @@ jobs:
       - name: Test
         run: npm run test
 
+  pulsar:
+    # The other tests read the grammar files directly, so they cannot tell
+    # whether Pulsar finds them.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pulsar-edit/action-pulsar-dependency@v3.4
+      - name: Test the package in Pulsar
+        # Pulsar is an Electron app, so it needs a display even for tests.
+        uses: coactions/setup-xvfb@v1.0.1
+        with:
+          run: pulsar --test spec
+
   generated:
     # The generated grammars can only be checked against a real interpreter.
     runs-on: ubuntu-latest

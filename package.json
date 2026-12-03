@@ -7,6 +7,7 @@
     "test": "node --test test/*.test.mts && npm run test:syntax && npm run test:snapshots",
     "test:syntax": "textmate-grammar-test -g \"grammars/*.tmLanguage.json\" \"test/syntax/*.m2\"",
     "test:snapshots": "textmate-grammar-snap -g \"grammars/*.tmLanguage.json\" -s source.m2 \"test/samples/*.m2\"",
+    "test:pulsar": "pulsar -p test",
     "update": "M2 --script generate-grammar.m2 && node scripts/generate-syntax.js"
   },
   "keywords": [

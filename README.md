@@ -47,6 +47,9 @@ format, and snapshots of how the samples in `test/samples/` are highlighted. If
 a change to the grammars is meant to change those, update the snapshots with
 `npm run test:snapshots -- --updateSnapshot` and review the diff.
 
+The specs in `spec/` check that [Pulsar](https://pulsar-edit.dev/) loads the
+package. Run them with `npm run test:pulsar`, which needs Pulsar installed.
+
 ## History
 
 This project began in 2017 as
