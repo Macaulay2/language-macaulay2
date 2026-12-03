@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.0
+
+#### Added
+
+- Add a grammar for SimpleDoc (`text.macaulay2.simpledoc`) and use it in
+  `doc /// ... ///` blocks
+- Highlight all of Macaulay2's operators, numbers, string escapes, and
+  Unicode aliases
+- Highlight a `#!` line at the start of a file as a comment
+
+#### Changed
+
+- Replace the grammar with the TextMate grammar from
+  [vscode-macaulay2](https://github.com/Macaulay2/vscode-macaulay2)
+- Update the symbols to Macaulay2 1.26.11
+
+#### Fixed
+
+- Fix comment toggling, which the scope rename in 0.1.4 broke
+
 ## 0.1.4
 
 #### Added
