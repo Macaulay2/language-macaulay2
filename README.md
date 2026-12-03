@@ -12,7 +12,21 @@ This repository holds the TextMate grammars for the Macaulay2 language:
 [Linguist](https://github.com/github-linguist/linguist) uses them for
 highlighting Macaulay2 sources on GitHub.
 
+The repository is also a [Pulsar](https://pulsar-edit.dev/) package; see
+[below](#using-the-grammars-in-pulsar).
+
 The main repository for the Macaulay2 language is located at [https://github.com/Macaulay2/M2](https://github.com/Macaulay2/M2). Resources about the language can be found at [https://macaulay2.com](https://macaulay2.com/).
+
+## Using the grammars in Pulsar
+
+This version of the package isn't in Pulsar's package registry, so install
+it from GitHub:
+
+    pulsar -p install Macaulay2/language-macaulay2
+
+To update to the latest commit, run
+
+    pulsar -p upgrade language-macaulay2
 
 ## Updating the grammars
 
@@ -43,7 +57,7 @@ up to date with each Macaulay2 release. In 2026 the grammar was replaced by
 the more complete grammars from the
 [VS Code extension](https://github.com/Macaulay2/vscode-macaulay2), written
 by Corey Harris, John Cobb, and Doug Torrance, along with their generator and
-tests, and the Atom package was retired.
+tests, and the Atom package became a Pulsar package.
 
 ## Contributing
 
