@@ -33,3 +33,27 @@ jobs:
         run: |
           npm run update
           git diff --exit-code
+
+  linguist:
+    # Linguist compiles the grammars with PCRE, not Oniguruma.  Fail here on
+    # a pattern it rejects, rather than in Linguist's next grammar update.
+    runs-on: ubuntu-latest
+    container: ghcr.io/github-linguist/grammar-compiler:latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: vendor/grammars/language-macaulay2
+      - name: Compile the grammars with Linguist's grammar compiler
+        # The compiler expects the Linguist tree at /src/linguist.
+        run: |
+          mkdir -p lib/linguist /src
+          echo ci > lib/linguist/VERSION
+          cat > grammars.yml <<YAML
+          ---
+          vendor/grammars/language-macaulay2:
+          - source.m2
+          - text.macaulay2.simpledoc
+          YAML
+          ln -s "$GITHUB_WORKSPACE" /src/linguist
+          cd /src/linguist
+          grammar-compiler compile -o out

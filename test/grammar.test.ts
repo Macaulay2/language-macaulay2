@@ -3,7 +3,8 @@
 //
 // These grammars are generated (see generate-grammar.m2).  Every regex has to
 // be valid Oniguruma, the engine TextMate grammars are written for, and PCRE,
-// which Linguist compiles them with.  Nothing here checks PCRE.
+// which Linguist compiles them with.  The linguist job in the GitHub Actions
+// workflow checks PCRE.
 //
 // They are also kept valid as JavaScript RegExps, so that tools that compile
 // the patterns with JavaScript's own engine, such as the webview REPL
