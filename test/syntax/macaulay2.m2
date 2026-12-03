@@ -28,6 +28,17 @@ m = a // b
 L = <|a, b|>
 --  ^^ punctuation.section.brackets.begin.macaulay2 ! keyword.operator.macaulay2
 --        ^^ punctuation.section.brackets.end.macaulay2 ! keyword.operator.macaulay2
+y = f(x, L#0)
+--   ^ punctuation.section.parens.begin.macaulay2
+--          ^ punctuation.section.parens.end.macaulay2
+y = L_{0, 1}
+--    ^ punctuation.section.braces.begin.macaulay2
+--         ^ punctuation.section.braces.end.macaulay2
+y = M^[0]
+--    ^ punctuation.section.brackets.begin.macaulay2
+--      ^ punctuation.section.brackets.end.macaulay2
+y = f(*)
+--   ^^^ keyword.operator.macaulay2 ! punctuation.section.parens.begin.macaulay2 punctuation.section.parens.end.macaulay2
 
 -- Only real assignments get the assignment scope.  getParsing reports
 -- {14, 13, -1} for "->", "=>" and ">>" as well as for the assignments, so

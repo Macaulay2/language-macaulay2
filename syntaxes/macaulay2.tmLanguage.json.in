@@ -23,6 +23,9 @@
       "include": "#numbers"
     },
     {
+      "include": "#brackets"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -30,22 +33,34 @@
     }
   ],
   "repository": {
+    "brackets": {
+      "match": "(\\((?!\\*\\)))|(\\))|(\\[|<\\|)|(\\]|\\|>)|(\\{)|(\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.parens.begin.macaulay2"
+        },
+        "2": {
+          "name": "punctuation.section.parens.end.macaulay2"
+        },
+        "3": {
+          "name": "punctuation.section.brackets.begin.macaulay2"
+        },
+        "4": {
+          "name": "punctuation.section.brackets.end.macaulay2"
+        },
+        "5": {
+          "name": "punctuation.section.braces.begin.macaulay2"
+        },
+        "6": {
+          "name": "punctuation.section.braces.end.macaulay2"
+        }
+      }
+    },
     "keywords": {
       "patterns": [
         {
           "name": "keyword.control.macaulay2",
           "match": "(?<![@M2NAMECHAR@])(@M2KEYWORDS@)(?![@M2NAMECHAR@])"
-        },
-        {
-          "match": "(<\\|)|(\\|>)",
-          "captures": {
-            "1": {
-              "name": "punctuation.section.brackets.begin.macaulay2"
-            },
-            "2": {
-              "name": "punctuation.section.brackets.end.macaulay2"
-            }
-          }
         },
         {
           "comment": "Kept ahead of the generated tables so the two arrows keep their long-standing distinct scopes.",
