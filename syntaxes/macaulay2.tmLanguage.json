@@ -202,7 +202,7 @@
         {
           "comment": "The (?!\\.) is load-bearing: without it 1..5 lexes as the float 1. followed by .5, swallowing the range operator, because the scanner takes the leftmost match.",
           "name": "constant.numeric.macaulay2",
-          "match": "(?<![A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}\\x{2C00}-\\x{10FFFF}])(?:[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
+          "match": "(?:(?<![A-Za-z0-9'$\\x{80}-\\x{9F}\\x{C0}-\\x{D6}\\x{D8}-\\x{F6}\\x{F8}-\\x{217F}\\x{2400}-\\x{27BF}\\x{2800}-\\x{28FF}\\x{2C00}-\\x{10FFFF}])[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
         }
       ]
     },
