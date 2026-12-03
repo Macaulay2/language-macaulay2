@@ -186,19 +186,43 @@
         },
         {
           "include": "#menu-entry"
-        },
-        {
-          "include": "#inline"
         }
       ]
     },
     "menu-entry": {
-      "match": "^[ \\t]*(:|\\* |> |- )",
-      "captures": {
-        "1": {
-          "name": "punctuation.definition.list.simpledoc.macaulay2"
+      "patterns": [
+        {
+          "match": "^[ \\t]*(:|- |[*>] (?=@)|(?=@))(.*)$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#inline"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^[ \\t]*([*>] )?(\\S.*)$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "name": "meta.embedded.line.macaulay2",
+              "patterns": [
+                {
+                  "include": "source.m2"
+                }
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     "inline": {
       "comment": "Prose is TeX with @...@ escaping to an arbitrary Macaulay2 expression. \\@ is a literal @.",

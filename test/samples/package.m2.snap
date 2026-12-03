@@ -194,9 +194,10 @@
 >    :Functions
 #^^^^ source.m2 meta.documentation.simpledoc.macaulay2
 #    ^ source.m2 meta.documentation.simpledoc.macaulay2 punctuation.definition.list.simpledoc.macaulay2
-#     ^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2
+#     ^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2
 >    double
-#^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2
+#^^^^ source.m2 meta.documentation.simpledoc.macaulay2
+#    ^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.line.macaulay2
 >  SeeAlso
 #^^ source.m2 meta.documentation.simpledoc.macaulay2
 #  ^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 keyword.other.simpledoc.macaulay2
