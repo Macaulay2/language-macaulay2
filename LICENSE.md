@@ -1,4 +1,7 @@
-Copyright (c) 2017 marks1024, 2020 Mahrud Sayrafi
+Copyright (c) 2017 marks1024  
+Copyright (c) 2019 Corey Harris  
+Copyright (c) 2020 Mahrud Sayrafi  
+Copyright (c) 2025-2026 The Macaulay2 Authors
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
