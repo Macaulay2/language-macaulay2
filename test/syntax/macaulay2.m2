@@ -7,6 +7,13 @@ n = 0b1011
 --  ^^^^^^ constant.numeric.integer.macaulay2
 n = 1.5e3
 --  ^^^^^ constant.numeric.macaulay2
+y = x.5
+--   ^^ constant.numeric.macaulay2
+y = x1.5
+--   ^ ! constant.numeric.macaulay2
+--    ^^ constant.numeric.macaulay2
+y = x.z
+--   ^ keyword.operator.macaulay2
 
 -- A range is not swallowed by the float pattern.  Without the (?!\.) guard,
 -- "1..5" lexes as the float "1." then ".5".

@@ -204,7 +204,7 @@
         {
           "comment": "The (?!\\.) is load-bearing: without it 1..5 lexes as the float 1. followed by .5, swallowing the range operator, because the scanner takes the leftmost match.",
           "name": "constant.numeric.macaulay2",
-          "match": "(?<![@M2NAMECHAR@])(?:[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
+          "match": "(?:(?<![@M2NAMECHAR@])[0-9]+(?:\\.(?!\\.)[0-9]*)?|\\.[0-9]+)(?:p[0-9]+)?(?:[eE][+-]?[0-9]+)?"
         }
       ]
     },
