@@ -5,8 +5,8 @@
   "scripts": {
     "format": "prettier --write .",
     "test": "node --test test/*.test.mts && npm run test:syntax && npm run test:snapshots",
-    "test:syntax": "textmate-grammar-test -g \"syntaxes/*.tmLanguage.json\" \"test/syntax/*.m2\"",
-    "test:snapshots": "textmate-grammar-snap -g \"syntaxes/*.tmLanguage.json\" -s source.m2 \"test/samples/*.m2\"",
+    "test:syntax": "textmate-grammar-test -g \"grammars/*.tmLanguage.json\" \"test/syntax/*.m2\"",
+    "test:snapshots": "textmate-grammar-snap -g \"grammars/*.tmLanguage.json\" -s source.m2 \"test/samples/*.m2\"",
     "update": "M2 --script generate-grammar.m2 && node scripts/generate-syntax.js"
   },
   "keywords": [

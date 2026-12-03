@@ -1,5 +1,5 @@
 //
-// Validation for the TextMate grammars in syntaxes/.
+// Validation for the TextMate grammars in grammars/.
 //
 // These grammars are generated (see generate-grammar.m2).  Every regex has to
 // be valid Oniguruma, the engine TextMate grammars are written for, and PCRE,
@@ -20,27 +20,27 @@ import {
 } from "../scripts/generate-syntax.js";
 
 const projectRoot = path.resolve(import.meta.dirname, "..");
-const syntaxesDir = path.join(projectRoot, "syntaxes");
+const grammarsDir = path.join(projectRoot, "grammars");
 
 interface Grammar {
   repository?: { [key: string]: unknown };
 }
 
 function readGrammar(file: string): Grammar {
-  return JSON.parse(fs.readFileSync(path.join(syntaxesDir, file), "utf8"));
+  return JSON.parse(fs.readFileSync(path.join(grammarsDir, file), "utf8"));
 }
 
 //
-// Every .json file in syntaxes/, because that is what Linguist loads as a
-// grammar.  The .in templates are not grammars and are left out.
+// Every .json file in grammars/, because that is what Linguist and Pulsar
+// load as a grammar.  The .in templates are not grammars and are left out.
 //
 const grammarFiles: string[] = fs
-  .readdirSync(syntaxesDir)
+  .readdirSync(grammarsDir)
   .filter((file) => file.endsWith(".json"))
   .sort();
 
 suite("TextMate Grammars", () => {
-  test("every grammar is present in syntaxes/", () => {
+  test("every grammar is present in grammars/", () => {
     assert.deepStrictEqual(grammarFiles, [
       "macaulay2.tmLanguage.json",
       "simpledoc.tmLanguage.json",
@@ -52,7 +52,7 @@ suite("TextMate Grammars", () => {
       test("every pattern is reachable from the root or an include", () => {
         const grammar = readGrammar(file);
         const repository = grammar.repository ?? {};
-        const raw = fs.readFileSync(path.join(syntaxesDir, file), "utf8");
+        const raw = fs.readFileSync(path.join(grammarsDir, file), "utf8");
 
         const unreferenced = Object.keys(repository).filter(
           (key) => !raw.includes(`"#${key}"`),

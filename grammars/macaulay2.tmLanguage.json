@@ -1,7 +1,7 @@
 {
   "information_for_contributors": [
     "Auto-generated for Macaulay2-1.26.11. Do not modify this file manually.",
-    "Edit syntaxes/macaulay2.tmLanguage.json.in and run \"npm run update\".",
+    "Edit grammars/macaulay2.tmLanguage.json.in and run \"npm run update\".",
     "Grammar reference: https://github.com/Macaulay2/M2/wiki/Macaulay2-language-grammar"
   ],
   "name": "Macaulay2",

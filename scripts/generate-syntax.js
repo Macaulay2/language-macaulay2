@@ -232,12 +232,12 @@ function expand(outfile, template, substitutions) {
 
 const outputs = [
   [
-    "syntaxes/macaulay2.tmLanguage.json",
-    "syntaxes/macaulay2.tmLanguage.json.in",
+    "grammars/macaulay2.tmLanguage.json",
+    "grammars/macaulay2.tmLanguage.json.in",
   ],
   [
-    "syntaxes/simpledoc.tmLanguage.json",
-    "syntaxes/simpledoc.tmLanguage.json.in",
+    "grammars/simpledoc.tmLanguage.json",
+    "grammars/simpledoc.tmLanguage.json.in",
   ],
 ];
 
