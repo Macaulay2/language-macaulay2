@@ -25,6 +25,9 @@ R = QQ
 --^ keyword.operator.assignment.macaulay2
 m = a // b
 --    ^^ keyword.operator.macaulay2 ! comment.line.double-dash.macaulay2
+L = <|a, b|>
+--  ^^ punctuation.section.brackets.begin.macaulay2 ! keyword.operator.macaulay2
+--        ^^ punctuation.section.brackets.end.macaulay2 ! keyword.operator.macaulay2
 
 -- Only real assignments get the assignment scope.  getParsing reports
 -- {14, 13, -1} for "->", "=>" and ">>" as well as for the assignments, so

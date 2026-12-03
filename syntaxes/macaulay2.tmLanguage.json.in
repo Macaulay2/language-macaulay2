@@ -37,6 +37,17 @@
           "match": "(?<![@M2NAMECHAR@])(@M2KEYWORDS@)(?![@M2NAMECHAR@])"
         },
         {
+          "match": "(<\\|)|(\\|>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.section.brackets.begin.macaulay2"
+            },
+            "2": {
+              "name": "punctuation.section.brackets.end.macaulay2"
+            }
+          }
+        },
+        {
           "comment": "Kept ahead of the generated tables so the two arrows keep their long-standing distinct scopes.",
           "name": "keyword.operator.functionArrow.macaulay2",
           "match": "@M2FUNCTIONARROW@"
