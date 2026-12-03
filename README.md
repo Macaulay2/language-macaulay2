@@ -3,8 +3,8 @@ Macaulay2 TextMate grammars
 
 This repository holds the TextMate grammars for the Macaulay2 language:
 
-- `syntaxes/macaulay2.tmLanguage.json` (scope `source.m2`), for `.m2` files.
-- `syntaxes/simpledoc.tmLanguage.json` (scope `text.macaulay2.simpledoc`), for
+- `grammars/macaulay2.tmLanguage.json` (scope `source.m2`), for `.m2` files.
+- `grammars/simpledoc.tmLanguage.json` (scope `text.macaulay2.simpledoc`), for
   [SimpleDoc](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/SimpleDoc/html/)
   docstrings. The Macaulay2 grammar includes it inside `doc /// ... ///`
   blocks.
@@ -17,7 +17,7 @@ The main repository for the Macaulay2 language is located at [https://github.com
 ## Updating the grammars
 
 The grammars are generated, so don't edit the `.json` files directly. Edit
-the `.in` templates in `syntaxes/` instead, then run
+the `.in` templates in `grammars/` instead, then run
 
     npm install
     npm run update
