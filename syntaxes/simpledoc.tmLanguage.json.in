@@ -132,24 +132,24 @@
           "include": "#comment-line"
         },
         {
-          "include": "#item-head"
+          "include": "#item"
         },
         {
           "include": "#inline"
         }
       ]
     },
-    "item-head": {
+    "item": {
       "comment": "The head is split on [[:space:]]*(:|=>)[[:space:]]* into exactly two parts. With ':' the name is a string; with '=>' it is an evaluated option name. The type is Macaulay2 code, and a trailing -- introduces the abbreviation.",
-      "match": "^[ \\t]*([A-Za-z][A-Za-z0-9'$]*)?[ \\t]*(:|=>)[ \\t]*((?:[^-]|-(?!-))*?)[ \\t]*(--.*)?$",
-      "captures": {
-        "1": {
+      "begin": "^([ \\t]*)([A-Za-z][A-Za-z0-9'$]*)?[ \\t]*(:|=>)[ \\t]*((?:[^-]|-(?!-))*?)[ \\t]*(--.*)?$",
+      "beginCaptures": {
+        "2": {
           "name": "variable.parameter.simpledoc.macaulay2"
         },
-        "2": {
+        "3": {
           "name": "punctuation.separator.key-value.simpledoc.macaulay2"
         },
-        "3": {
+        "4": {
           "name": "meta.embedded.block.macaulay2",
           "patterns": [
             {
@@ -157,10 +157,19 @@
             }
           ]
         },
-        "4": {
+        "5": {
           "name": "comment.line.double-dash.macaulay2"
         }
-      }
+      },
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#inline"
+        }
+      ]
     },
     "menu-section": {
       "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link.",
