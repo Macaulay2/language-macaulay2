@@ -23,6 +23,8 @@ jobs:
           M2 --version
       - name: Install dependencies
         run: npm clean-install
+      - name: Check formatting
+        run: npx prettier --check .
       - name: Test
         run: npm run test
       - name: Check generated files are up to date
