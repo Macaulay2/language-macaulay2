@@ -19,6 +19,14 @@ doc ///
 --  ^ variable.parameter.simpledoc.macaulay2
 --    ^^ entity.name.type.macaulay2
 --       ^^^^^^^^^^^^^^^^^ comment.line.double-dash.macaulay2
+      Note: the matrix is sparse
+--    ^^^^ ! variable.parameter.simpledoc.macaulay2
+--        ^ ! punctuation.separator.key-value.simpledoc.macaulay2
+--              ^^^^^^ ! support.function.macaulay2
+    Limit => ZZ
+--  ^^^^^ variable.parameter.simpledoc.macaulay2
+--        ^^ punctuation.separator.key-value.simpledoc.macaulay2
+--           ^^ entity.name.type.macaulay2
   Description
 --^^^^^^^^^^^ keyword.other.simpledoc.macaulay2
     Text
