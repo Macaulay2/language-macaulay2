@@ -260,11 +260,17 @@
       "patterns": [
         {
           "name": "markup.underline.link.simpledoc.macaulay2",
-          "match": "\\\\url\\{[^}]*\\}"
+          "begin": "\\\\url\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
         },
         {
           "name": "markup.math.inline.simpledoc.macaulay2",
-          "match": "\\$\\$(?:[^$\\\\]|\\\\.)*\\$\\$|\\$(?:[^$\\\\]|\\\\.)*\\$"
+          "match": "\\$\\$(?:[^$@\\\\]|\\\\.)*\\$\\$|\\\\\\[(?:[^@\\\\]|\\\\[^\\]])*\\\\\\]|\\$(?:[^$@\\\\]|\\\\.)*\\$|\\\\\\((?:[^@\\\\]|\\\\[^)])*\\\\\\)"
         },
         {
           "name": "markup.bold.simpledoc.macaulay2",
@@ -272,7 +278,7 @@
           "end": "\\}",
           "patterns": [
             {
-              "include": "#inline"
+              "include": "#braced"
             }
           ]
         },
@@ -282,7 +288,7 @@
           "end": "\\}",
           "patterns": [
             {
-              "include": "#inline"
+              "include": "#braced"
             }
           ]
         },
@@ -292,7 +298,23 @@
           "end": "\\}",
           "patterns": [
             {
-              "include": "#inline"
+              "include": "#braced"
+            }
+          ]
+        }
+      ]
+    },
+    "braced": {
+      "patterns": [
+        {
+          "include": "#inline"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#braced"
             }
           ]
         }

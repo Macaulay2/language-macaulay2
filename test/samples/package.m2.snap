@@ -177,7 +177,9 @@
 #                                                         ^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 markup.math.inline.simpledoc.macaulay2
 >      See \url{https://macaulay2.com} and @TO "double"@, but \@ is literal.
 #^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2
-#          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 markup.underline.link.simpledoc.macaulay2
+#          ^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 markup.underline.link.simpledoc.macaulay2
+#               ^^^^^^^^^^^^^^^^^^^^^ source.m2 meta.documentation.simpledoc.macaulay2 markup.underline.link.simpledoc.macaulay2
+#                                    ^ source.m2 meta.documentation.simpledoc.macaulay2 markup.underline.link.simpledoc.macaulay2
 #                                     ^^^^^ source.m2 meta.documentation.simpledoc.macaulay2
 #                                          ^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.line.macaulay2 punctuation.definition.embedded.begin.macaulay2
 #                                           ^^ source.m2 meta.documentation.simpledoc.macaulay2 meta.embedded.line.macaulay2 entity.name.type.macaulay2
