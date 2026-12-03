@@ -1,10 +1,43 @@
 # Changelog
 
+## 0.1.4
+
+#### Added
+
+- Add `-* ... *-` block comments and `/// ... ///` strings
+- Highlight `*` as an arithmetic operator
+
+#### Changed
+
+- Rename the grammar's scope from `source.macaulay2` to `source.m2`
+- Highlight `and`, `not`, and `or` as operators and the other keywords as
+  control keywords
+- Update the symbols to the current Macaulay2
+
 ## 0.1.3
 
 #### Added
-* Add comment toggling in settings
-* Format grammar regular expressions with free spacing
+
+- Add comment toggling in settings
+
+## 0.1.2
+
+#### Fixed
+
+- Remove the include of the undefined `#test` rule
+
+## 0.1.1
+
+#### Changed
+
+- Format grammar regular expressions with free spacing
+
+## 0.1.0
+
+#### Fixed
+
+- Remove the stray newline that ended the symbol patterns
 
 ## 0.0.0 - First Release
-* Add basic keyword and comment support
+
+- Add basic keyword and comment support
