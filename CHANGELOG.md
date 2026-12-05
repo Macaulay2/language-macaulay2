@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+#### Fixed
+
+- Allow extra spaces after `* ` or `> ` in SimpleDoc menu entries
+- Highlight `\@` as an escape inside SimpleDoc `@...@` expressions, not
+  only in prose
+
 ## 1.0.0
 
 #### Added

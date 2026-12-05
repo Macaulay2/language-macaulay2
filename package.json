@@ -1,6 +1,6 @@
 {
   "name": "language-macaulay2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Syntax highlighting for the Macaulay2 language",
   "scripts": {
     "format": "prettier --write .",
