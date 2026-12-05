@@ -65,6 +65,12 @@ doc ///
 --  ^ punctuation.definition.list.simpledoc.macaulay2
     matrix
 --  ^^^^^^ support.function.macaulay2
+    *  matrix
+--  ^ punctuation.definition.list.simpledoc.macaulay2
+--     ^^^^^^ support.function.macaulay2
+    >  matrix
+--  ^ punctuation.definition.list.simpledoc.macaulay2
+--     ^^^^^^ support.function.macaulay2
     > (map, Module, Module)
 --  ^ punctuation.definition.list.simpledoc.macaulay2
 --     ^^^ support.function.macaulay2
