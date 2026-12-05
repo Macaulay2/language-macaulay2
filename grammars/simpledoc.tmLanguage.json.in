@@ -172,7 +172,7 @@
       ]
     },
     "menu-section": {
-      "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link.",
+      "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link. Any further spaces before the key are ignored, since the key is evaluated.",
       "begin": "^([ \\t]*)(@SIMPLEDOC_MENU@)[ \\t]*$",
       "beginCaptures": {
         "2": {
@@ -207,7 +207,7 @@
           }
         },
         {
-          "match": "^[ \\t]*([*>] )?(\\S.*)$",
+          "match": "^[ \\t]*(?:([*>] )[ \\t]*)?(\\S.*)$",
           "captures": {
             "1": {
               "name": "punctuation.definition.list.simpledoc.macaulay2"
