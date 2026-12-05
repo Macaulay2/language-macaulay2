@@ -123,6 +123,10 @@ s = "\x41\101\q\x4\u00e9\n\""
 --                      ^^^^ constant.character.escape.macaulay2
 --                          ^ string.quoted.double.macaulay2 ! constant.character.escape.macaulay2
 
+-- \@ is only an escape in a SimpleDoc @...@ expression.
+s = "a\@b"
+--    ^^ invalid.illegal.unrecognized-escape.macaulay2
+
 -- A bare /// string gets no inner Macaulay2 scopes.
 s = /// matrix -- text ///
 --     ^^^^^^^^^^^^^^^^ string.quoted.other.tripleslash.macaulay2 ! support.function.macaulay2 comment.line.double-dash.macaulay2

@@ -47,6 +47,11 @@ doc ///
 --            ^^ ! markup.math.inline.simpledoc.macaulay2
       $a\@b$
 --    ^^^^^^ markup.math.inline.simpledoc.macaulay2
+      @"coder\@example.com"@ and @x\@y@
+--           ^^ string.quoted.double.macaulay2 constant.character.escape.simpledoc.macaulay2
+--                         ^ punctuation.definition.embedded.end.macaulay2
+--                                 ^^ constant.character.escape.simpledoc.macaulay2
+--                                    ^ punctuation.definition.embedded.end.macaulay2
       {\bf a {b} c} d
 --               ^^ markup.bold.simpledoc.macaulay2
 --                  ^ ! markup.bold.simpledoc.macaulay2

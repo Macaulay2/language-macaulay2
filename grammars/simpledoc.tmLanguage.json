@@ -228,8 +228,7 @@
       "comment": "Prose is TeX with @...@ escaping to an arbitrary Macaulay2 expression. \\@ is a literal @.",
       "patterns": [
         {
-          "name": "constant.character.escape.simpledoc.macaulay2",
-          "match": "\\\\@"
+          "include": "#escaped-at"
         },
         {
           "name": "meta.embedded.line.macaulay2",
@@ -247,12 +246,36 @@
           },
           "patterns": [
             {
+              "include": "#escaped-at"
+            },
+            {
+              "include": "#inline-string"
+            },
+            {
               "include": "source.m2"
             }
           ]
         },
         {
           "include": "#tex"
+        }
+      ]
+    },
+    "escaped-at": {
+      "name": "constant.character.escape.simpledoc.macaulay2",
+      "match": "\\\\@"
+    },
+    "inline-string": {
+      "comment": "SimpleDoc replaces every \\@ in an @...@ expression with @ before evaluating it, so \\@ is a valid escape in a string there.",
+      "name": "string.quoted.double.macaulay2",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#escaped-at"
+        },
+        {
+          "include": "source.m2#string-escapes"
         }
       ]
     },
